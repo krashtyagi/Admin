@@ -56,7 +56,10 @@ import {
     RefreshCw,
     AlertTriangle,
     XCircle,
+    ArrowRightLeft,
 } from "lucide-react";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import PropertyTransfersTab from "./_components/property-transfers-tab";
 
 const CopyButton = ({ value }: { value: string }) => {
     const [copied, setCopied] = React.useState(false);
@@ -183,26 +186,54 @@ function RequestPage() {
     return (
         <TooltipProvider>
             <div className="p-1 sm:p-3 md:p-8 max-w-[1600px] mx-auto space-y-6 md:space-y-8 animate-in fade-in duration-300">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div>
-                        <h2 className="text-xl md:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-zinc-50">
-                            Account Deletion Requests
-                        </h2>
-                        <p className="mt-1 text-xs md:text-sm text-gray-500 dark:text-zinc-400 hidden sm:block">
-                            Manage and process permanent deactivation requests. Review activity history before approving.
-                        </p>
+                <Tabs defaultValue="transfers" className="w-full space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-200 dark:border-zinc-800 pb-4">
+                        <div>
+                            <h2 className="text-xl md:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-zinc-50">
+                                Administrative Requests
+                            </h2>
+                            <p className="mt-1 text-xs md:text-sm text-gray-500 dark:text-zinc-400">
+                                Verify vendor property ownership transfers and process user account deletion requests.
+                            </p>
+                        </div>
+
+                        <TabsList className="bg-zinc-100 dark:bg-zinc-900 p-1 rounded-xl h-auto self-start sm:self-auto">
+                            <TabsTrigger value="transfers" className="text-xs rounded-lg gap-2 py-2 px-3.5 data-[state=active]:bg-white dark:data-[state=active]:bg-zinc-800">
+                                <ArrowRightLeft className="w-3.5 h-3.5 text-primary" />
+                                <span>Property Transfers</span>
+                            </TabsTrigger>
+                            <TabsTrigger value="deletions" className="text-xs rounded-lg gap-2 py-2 px-3.5 data-[state=active]:bg-white dark:data-[state=active]:bg-zinc-800">
+                                <UserX className="w-3.5 h-3.5" />
+                                <span>Account Deletions</span>
+                            </TabsTrigger>
+                        </TabsList>
                     </div>
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => refetch()}
-                        disabled={isLoading || isRefetching}
-                        className="self-start md:self-auto gap-2 text-xs font-semibold"
-                    >
-                        <RefreshCw className={`h-3.5 w-3.5 ${(isLoading || isRefetching) ? "animate-spin" : ""}`} />
-                        Refresh Data
-                    </Button>
-                </div>
+
+                    <TabsContent value="transfers" className="pt-1">
+                        <PropertyTransfersTab />
+                    </TabsContent>
+
+                    <TabsContent value="deletions" className="space-y-6 md:space-y-8 pt-1">
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <h3 className="text-lg md:text-xl font-bold tracking-tight text-gray-900 dark:text-zinc-50">
+                                    Account Deletion Requests
+                                </h3>
+                                <p className="mt-1 text-xs md:text-sm text-gray-500 dark:text-zinc-400 hidden sm:block">
+                                    Manage and process permanent deactivation requests. Review activity history before approving.
+                                </p>
+                            </div>
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => refetch()}
+                                disabled={isLoading || isRefetching}
+                                className="self-start md:self-auto gap-2 text-xs font-semibold"
+                            >
+                                <RefreshCw className={`h-3.5 w-3.5 ${(isLoading || isRefetching) ? "animate-spin" : ""}`} />
+                                Refresh Data
+                            </Button>
+                        </div>
 
                 <div className="grid gap-3 md:gap-6 grid-cols-2 md:grid-cols-3">
                     <div className="relative overflow-hidden rounded-xl border border-gray-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 md:p-6 shadow-sm col-span-2 md:col-span-1">
@@ -747,6 +778,8 @@ function RequestPage() {
                         </AlertDialogFooter>
                     </AlertDialogContent>
                 </AlertDialog>
+                    </TabsContent>
+                </Tabs>
             </div>
         </TooltipProvider>
     );
