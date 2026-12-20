@@ -9,6 +9,7 @@ import SecuritySettings from "./security-settings";
 import TaxSettings from "./tax-settings";
 import SessionsSettings from "./sessions-settings";
 import PopularSectionsSettings from "./popular-sections-settings";
+import HomeDiscoverySettings from "./home-discovery-settings";
 import { getTabFromPath } from "./settings-routes";
 import { useAdminSessions, useActiveTax, useAdminProfile } from "../_calls/queryes";
 
@@ -69,6 +70,12 @@ export default function AdminSettingsPage({
 
         {/* Content Panel (Uniform Full Width across all tabs) */}
         <main className="flex-1 w-full min-w-0 space-y-6">
+          {activeTab === "homeDiscovery" && (
+            <div className="w-full animate-in fade-in-50 duration-200">
+              <HomeDiscoverySettings />
+            </div>
+          )}
+
           {activeTab === "destinations" && (
             <div className="w-full animate-in fade-in-50 duration-200">
               <PopularSectionsSettings />
