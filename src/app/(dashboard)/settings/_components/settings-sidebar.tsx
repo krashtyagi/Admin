@@ -13,6 +13,7 @@ import {
   Percent,
   SlidersHorizontal,
   Layers,
+  Sparkles,
   ChevronRight,
   ChevronDown,
   Menu,
@@ -54,7 +55,7 @@ export default function SettingsSidebar({
       setExpandedGroups((prev) => ({ ...prev, network: true }));
     } else if (activeTab === "tax") {
       setExpandedGroups((prev) => ({ ...prev, business: true }));
-    } else if (activeTab === "destinations") {
+    } else if (activeTab === "destinations" || activeTab === "homeDiscovery") {
       setExpandedGroups((prev) => ({ ...prev, business: true, preferences: true }));
     }
   }, [activeTab]);
@@ -69,6 +70,7 @@ export default function SettingsSidebar({
             {activeTab === "sessions" && <Server className="w-4 h-4" />}
             {activeTab === "security" && <ShieldCheck className="w-4 h-4" />}
             {activeTab === "tax" && <Percent className="w-4 h-4" />}
+            {activeTab === "homeDiscovery" && <Sparkles className="w-4 h-4" />}
             {activeTab === "destinations" && <Layers className="w-4 h-4" />}
           </div>
           <div className="min-w-0">
@@ -80,6 +82,7 @@ export default function SettingsSidebar({
               {activeTab === "sessions" && "Network → Sessions"}
               {activeTab === "security" && "Security"}
               {activeTab === "tax" && "Business → Tax Rates"}
+              {activeTab === "homeDiscovery" && "Business → Preference → Home Discovery"}
               {activeTab === "destinations" && "Business → Preference → Destinations"}
             </div>
           </div>
@@ -296,6 +299,31 @@ export default function SettingsSidebar({
 
                   {expandedGroups.preferences && (
                     <div className="ml-2 pl-2.5 border-l-2 border-border/80 space-y-1 pt-0.5">
+                      {/* Home Discovery inside Preference */}
+                      <Link
+                        href={SETTINGS_ROUTES.homeDiscovery}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={`w-full flex items-center justify-between px-2 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                          activeTab === "homeDiscovery"
+                            ? "bg-primary text-primary-foreground shadow-xs font-semibold"
+                            : "text-foreground hover:bg-muted/70"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <Sparkles className="w-3.5 h-3.5" />
+                          <span>Home Discovery</span>
+                        </div>
+                        <Badge
+                          className={`text-[10px] px-1.5 py-0 border-none font-normal ${
+                            activeTab === "homeDiscovery"
+                              ? "bg-primary-foreground/20 text-primary-foreground"
+                              : "bg-muted text-muted-foreground"
+                          }`}
+                        >
+                          / Feed
+                        </Badge>
+                      </Link>
+
                       {/* Destination inside Preference */}
                       <Link
                         href={SETTINGS_ROUTES.destinations}
