@@ -5,6 +5,7 @@ export const SETTINGS_ROUTES = {
   tax: "/settings/business/tax",
   homeDiscovery: "/settings/business/preference/home-discovery",
   destinations: "/settings/business/preference/destinations",
+  hotelPolicies: "/settings/business/preference/hotel-policies",
 } as const;
 
 export type SettingsTab =
@@ -13,7 +14,8 @@ export type SettingsTab =
   | "security"
   | "tax"
   | "homeDiscovery"
-  | "destinations";
+  | "destinations"
+  | "hotelPolicies";
 
 export function getTabFromPath(
   pathname: string,
@@ -28,9 +30,13 @@ export function getTabFromPath(
     if (t === "homediscovery" || t === "home-discovery" || t === "home")
       return "homeDiscovery";
     if (t === "destinations") return "destinations";
+    if (t === "hotelpolicies" || t === "hotel-policies" || t === "policies")
+      return "hotelPolicies";
   }
 
   const p = decodeURIComponent(pathname || "").toLowerCase();
+  if (p.includes("hotel-policies") || p.includes("hotelpolicies") || p.includes("policies"))
+    return "hotelPolicies";
   if (p.includes("home-discovery") || p.includes("homediscovery"))
     return "homeDiscovery";
   if (p.includes("destination")) return "destinations";

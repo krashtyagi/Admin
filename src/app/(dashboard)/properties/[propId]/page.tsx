@@ -47,6 +47,7 @@ import {
   useUpdatePropertyImages,
 } from "./queryes";
 import { AdminPropertyImageArranger } from "./_components/admin-property-image-arranger";
+import { HotelPoliciesEditor } from "./_components/hotel-policies-editor";
 import {
   Popover,
   PopoverContent,
@@ -821,6 +822,11 @@ const PropertyDetailContent = () => {
 
                 {/* Final Approve / Full Reject */}
                 <FinalActionCard vendor={vendor} id={id} />
+
+                {/* Editable Hotel Policies & House Rules */}
+                {vendor?.serviceType === "hotel" && propertyDetails?._id && (
+                  <HotelPoliciesEditor hotelId={propertyDetails._id} />
+                )}
 
                 {/* Priority Rank & Promotion Section (Available when vendor is confirmed / approved) */}
                 {vendor?.status === "approved" && (

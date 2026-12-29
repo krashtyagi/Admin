@@ -18,6 +18,9 @@ import {
   cleanAllDeletedProperties,
   deleteDeletedPropertyRecord,
   updatePropertyImages,
+  getAdminHotelPolicy,
+  updateAdminHotelPolicy,
+  type HotelPolicyPayload,
 } from "./dash.service";
 
 export const usePropertyDetails = (id: string, propertyId?: string) => {
@@ -243,6 +246,34 @@ export const useUpdatePropertyImages = () => {
         queryKey: ["admin_property_details", id],
       });
       queryClient.invalidateQueries({ queryKey: ["property"] });
+    },
+  });
+};
+
+export const useAdminHotelPolicy = (hotelId?: string) => {
+  return useQuery({
+    queryKey: ["admin_hotel_policy", hotelId],
+    queryFn: () => getAdminHotelPolicy(hotelId!),
+    enabled: Boolean(hotelId),
+    staleTime: 60_000,
+    refetchOnWindowFocus: false,
+  });
+};
+
+export const useUpdateAdminHotelPolicy = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      hotelId,
+      data,
+    }: {
+      hotelId: string;
+      data: HotelPolicyPayload;
+    }) => updateAdminHotelPolicy(hotelId, data),
+    onSuccess: (_, { hotelId }) => {
+      queryClient.invalidateQueries({
+        queryKey: ["admin_hotel_policy", hotelId],
+      });
     },
   });
 };

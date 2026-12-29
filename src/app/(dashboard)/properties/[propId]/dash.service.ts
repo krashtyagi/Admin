@@ -127,5 +127,38 @@ export const updatePropertyImages = (
     .then((res) => res.data);
 };
 
+export interface HotelPolicyPayload {
+  checkInTime?: string;
+  checkInNote?: string;
+  checkOutTime?: string;
+  checkOutNote?: string;
+  cancellationPolicy?: string;
+  prepaymentRequired?: boolean;
+  childrenAllowed?: boolean;
+  childrenPolicy?: string;
+  extraBedPolicy?: string;
+  ageRestriction?: string;
+  smokingAllowed?: boolean;
+  smokingPolicy?: string;
+  petsAllowed?: boolean;
+  petPolicy?: string;
+  quietHours?: string;
+}
+
+export const getAdminHotelPolicy = (hotelId: string) => {
+  return axiosApi
+    .get(`/policies/admin/hotel/${hotelId}`)
+    .then((res) => res.data);
+};
+
+export const updateAdminHotelPolicy = (
+  hotelId: string,
+  data: HotelPolicyPayload,
+) => {
+  return axiosApi
+    .put(`/policies/admin/hotel/${hotelId}`, data)
+    .then((res) => res.data);
+};
+
 
 

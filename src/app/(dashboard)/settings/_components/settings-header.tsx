@@ -86,6 +86,15 @@ export default function SettingsHeader({
               <span className="font-semibold text-foreground">Destinations & Carousels</span>
             </>
           )}
+          {activeTab === "hotelPolicies" && (
+            <>
+              <span className="text-muted-foreground/80">Business</span>
+              <span>/</span>
+              <span className="text-muted-foreground/80">Preference</span>
+              <span>/</span>
+              <span className="font-semibold text-foreground">Hotel Policies &amp; House Rules</span>
+            </>
+          )}
         </div>
 
         <div className="flex items-center gap-2">
