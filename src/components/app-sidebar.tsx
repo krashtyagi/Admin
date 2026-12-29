@@ -29,6 +29,7 @@ import {
   BookOpen,
   Layers,
   ShieldCheck,
+  Mail,
 } from "lucide-react";
 import LOGO from "./logo/logo";
 import { usePathname, useRouter } from "next/navigation";
@@ -84,6 +85,11 @@ const adminNavItems: NavItem[] = [
     title: "Support",
     url: "/support",
     icon: <CircleHelpIcon />,
+  },
+  {
+    title: "Newsletter",
+    url: "/newsletter",
+    icon: <Mail />,
   },
   {
     title: "Requests",

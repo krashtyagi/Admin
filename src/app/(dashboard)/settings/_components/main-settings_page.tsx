@@ -10,6 +10,7 @@ import TaxSettings from "./tax-settings";
 import SessionsSettings from "./sessions-settings";
 import PopularSectionsSettings from "./popular-sections-settings";
 import HomeDiscoverySettings from "./home-discovery-settings";
+import GlobalHotelPoliciesSettings from "./global-hotel-policies-settings";
 import { getTabFromPath } from "./settings-routes";
 import { useAdminSessions, useActiveTax, useAdminProfile } from "../_calls/queryes";
 
@@ -79,6 +80,12 @@ export default function AdminSettingsPage({
           {activeTab === "destinations" && (
             <div className="w-full animate-in fade-in-50 duration-200">
               <PopularSectionsSettings />
+            </div>
+          )}
+
+          {activeTab === "hotelPolicies" && (
+            <div className="w-full animate-in fade-in-50 duration-200">
+              <GlobalHotelPoliciesSettings />
             </div>
           )}
 

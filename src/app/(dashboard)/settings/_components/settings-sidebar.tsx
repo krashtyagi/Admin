@@ -72,6 +72,7 @@ export default function SettingsSidebar({
             {activeTab === "tax" && <Percent className="w-4 h-4" />}
             {activeTab === "homeDiscovery" && <Sparkles className="w-4 h-4" />}
             {activeTab === "destinations" && <Layers className="w-4 h-4" />}
+            {activeTab === "hotelPolicies" && <ShieldCheck className="w-4 h-4" />}
           </div>
           <div className="min-w-0">
             <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground truncate">
@@ -84,6 +85,7 @@ export default function SettingsSidebar({
               {activeTab === "tax" && "Business → Tax Rates"}
               {activeTab === "homeDiscovery" && "Business → Preference → Home Discovery"}
               {activeTab === "destinations" && "Business → Preference → Destinations"}
+              {activeTab === "hotelPolicies" && "Business → Preference → Hotel Policies"}
             </div>
           </div>
         </div>
@@ -346,6 +348,31 @@ export default function SettingsSidebar({
                           }`}
                         >
                           Carousels
+                        </Badge>
+                      </Link>
+
+                      {/* Global Hotel Policies inside Preference */}
+                      <Link
+                        href={SETTINGS_ROUTES.hotelPolicies}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={`w-full flex items-center justify-between px-2 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                          activeTab === "hotelPolicies"
+                            ? "bg-primary text-primary-foreground shadow-xs font-semibold"
+                            : "text-foreground hover:bg-muted/70"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <ShieldCheck className="w-3.5 h-3.5" />
+                          <span>Hotel Policies</span>
+                        </div>
+                        <Badge
+                          className={`text-[10px] px-1.5 py-0 border-none font-normal ${
+                            activeTab === "hotelPolicies"
+                              ? "bg-primary-foreground/20 text-primary-foreground"
+                              : "bg-muted text-muted-foreground"
+                          }`}
+                        >
+                          Global
                         </Badge>
                       </Link>
                     </div>
